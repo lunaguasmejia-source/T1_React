@@ -1,0 +1,172 @@
+import React from 'react'
+
+// Paleta inspirada en la referencia: crema, arena y terracota suave
+const colors = {
+  cream: '#f7f3ec',
+  sand: '#ece3d6',
+  terracotta: '#c98f7d',
+  ink: '#2b2622',
+  muted: '#7a6f66',
+}
+
+const serif = { fontFamily: "Georgia, 'Times New Roman', serif", color: colors.ink }
+
+const categories = ['Todos']
+
+const products = [
+  { id: 1, name: 'Limpiador hidratante', note: 'Limpieza suave a diario', price: '$28.000', tag: 'Más vendido' },
+  { id: 2, name: 'Sérum radiance', note: 'Ilumina + renueva', price: '$62.000' },
+  { id: 3, name: 'Crema aterciopelada', note: 'Hidrata + suaviza', price: '$48.000' },
+  { id: 4, name: 'Protector solar SPF 30', note: 'Protección de amplio espectro', price: '$32.000', tag: 'Nuevo' },
+  { id: 5, name: 'Bruma hidratante', note: 'Calma + refresca', price: '$28.000' },
+  { id: 6, name: 'Mascarilla de arcilla', note: 'Purifica + equilibra', price: '$36.000' },
+  { id: 7, name: 'Aceite facial nutritivo', note: 'Nutre + da luminosidad', price: '$58.000' },
+  { id: 8, name: 'Crema de contorno de ojos', note: 'Ilumina + reduce ojeras', price: '$38.000' },
+]
+
+const services = [
+  {
+    id: 1,
+    title: 'Asesoría de piel',
+    description: 'Analizamos tu tipo de piel y tus necesidades para recomendarte lo que de verdad te sirve.',
+  },
+  {
+    id: 2,
+    title: 'Rutinas personalizadas',
+    description: 'Un paso a paso sencillo para la mañana y la noche, adaptado a tu día a día.',
+  },
+  {
+    id: 3,
+    title: 'Ingredientes claros',
+    description: 'Fórmulas simples y efectivas, con ingredientes pensados para el brillo natural de tu piel.',
+  },
+]
+
+export const Main = () => {
+  return (
+    <main style={{ backgroundColor: colors.cream }}>
+      {/* Hero */}
+      <section style={{ backgroundColor: colors.sand }}>
+        <div className="container py-5">
+          <div className="row align-items-center py-4">
+            <div className="col-12 col-md-7">
+              <h1 className="display-3 mb-3" style={serif}>Skincare</h1>
+              <p className="fs-5 mb-4" style={{ color: colors.muted, maxWidth: 480 }}>
+                Fórmulas limpias y efectivas, creadas con ingredientes
+                intencionales para realzar el brillo natural de tu piel.
+              </p>
+              <a
+                href="#productos"
+                className="btn btn-lg rounded-pill px-4 text-white"
+                style={{ backgroundColor: colors.terracotta, borderColor: colors.terracotta }}
+              >
+                Ver productos
+              </a>
+            </div>
+            <div className="col-12 col-md-5 d-none d-md-block">
+              <div
+                className="rounded-4"
+                style={{ height: 220, background: `linear-gradient(135deg, ${colors.cream}, ${colors.terracotta}55)` }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Productos */}
+      <section id="productos" className="container py-5">
+        <div className="d-flex flex-wrap gap-2 mb-4">
+          {categories.map((cat, i) => (
+            <button
+              key={cat}
+              type="button"
+              className="btn btn-sm rounded-pill px-3"
+              style={
+                i === 0
+                  ? { backgroundColor: colors.terracotta, borderColor: colors.terracotta, color: '#fff' }
+                  : { borderColor: colors.sand, color: colors.muted, backgroundColor: '#fff' }
+              }
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="row g-4">
+          {products.map(({ id, name, note, price, tag }) => (
+            <div key={id} className="col-6 col-md-4 col-lg-3">
+              <article className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                <div className="ratio ratio-4x3 position-relative" style={{ backgroundColor: colors.sand }}>
+                  <div />
+                  {tag && (
+                    <span
+                      className="badge position-absolute top-0 start-0 m-2 rounded-pill text-white"
+                      style={{ backgroundColor: colors.terracotta, width: 'fit-content', height: 'fit-content' }}
+                    >
+                      {tag}
+                    </span>
+                  )}
+                </div>
+                <div className="card-body">
+                  <h2 className="h6 mb-1" style={serif}>{name}</h2>
+                  <p className="small mb-2" style={{ color: colors.muted }}>{note}</p>
+                  <p className="fw-bold mb-0" style={{ color: colors.ink }}>{price}</p>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Servicios */}
+      <section style={{ backgroundColor: colors.sand }}>
+        <div className="container py-5">
+          <h2 className="text-center mb-5" style={serif}>Lo que ofrecemos</h2>
+          <div className="row g-4">
+            {services.map(({ id, title, description }) => (
+              <div key={id} className="col-12 col-md-4">
+                <article className="card h-100 border-0 rounded-4 p-2" style={{ backgroundColor: colors.cream }}>
+                  <div className="card-body">
+                    <div
+                      className="rounded-circle mb-3"
+                      style={{ width: 12, height: 12, backgroundColor: colors.terracotta }}
+                    />
+                    <h3 className="h5 mb-2" style={serif}>{title}</h3>
+                    <p className="mb-0" style={{ color: colors.muted }}>{description}</p>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="container py-5">
+        <div className="row justify-content-center text-center">
+          <div className="col-12 col-md-8 col-lg-6">
+            <h2 className="mb-2" style={serif}>Mantente al día</h2>
+            <p className="mb-4" style={{ color: colors.muted }}>
+              Recibe 10% de descuento en tu primera compra y entérate primero de las novedades.
+            </p>
+            <form className="input-group input-group-lg" onSubmit={(e) => e.preventDefault()}>
+              <input
+                type="email"
+                className="form-control rounded-start-pill border-0"
+                placeholder="Tu correo electrónico"
+                aria-label="Correo electrónico"
+              />
+              <button
+                type="submit"
+                className="btn rounded-end-pill px-4 text-white"
+                style={{ backgroundColor: colors.terracotta, borderColor: colors.terracotta }}
+              >
+                Suscribirme
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
