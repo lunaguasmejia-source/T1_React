@@ -1,9 +1,9 @@
 import React from 'react'
 
 const people = [
-  { id: 1, name: 'Katsuko Saruhashi', imageId: 'YfeOqp2', size: 160 },
-  { id: 2, name: 'Aklilu Lemma', imageId: 'OKS67lh', size: 120 },
-  { id: 3, name: 'Lin Lanying', imageId: '1bX5QH6', size: 80 },
+  { id: 1, name: 'Katsuko Saruhashi', imageId: 'YfeOqp2', size: 150 },
+  { id: 2, name: 'Aklilu Lemma', imageId: 'OKS67lh', size: 150 },
+  { id: 3, name: 'Lin Lanying', imageId: '1bX5QH6', size: 150 },
 ]
 
 // imgur: 's' = 90px, 'b' = 160px, 'l' = 640px

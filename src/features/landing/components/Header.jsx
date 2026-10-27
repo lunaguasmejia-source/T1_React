@@ -11,14 +11,69 @@ const colors = {
 
 const serif = { fontFamily: "Georgia, 'Times New Roman', serif", color: colors.ink };
 
+// Iconos en SVG (estilo línea), sin necesidad de instalar nada
+const iconPaths = {
+  home: (
+    <>
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <polyline points="9 22 9 12 15 12 15 22" />
+    </>
+  ),
+  bag: (
+    <>
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </>
+  ),
+  layers: (
+    <>
+      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+      <polyline points="2 17 12 22 22 17" />
+      <polyline points="2 12 12 17 22 12" />
+    </>
+  ),
+  user: (
+    <>
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </>
+  ),
+  tv: (
+    <>
+      <rect x="2" y="7" width="20" height="15" rx="2" ry="2" />
+      <polyline points="17 2 12 7 7 2" />
+    </>
+  ),
+};
+
+const Icon = ({ name }) => (
+  <svg
+    className="me-2"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {iconPaths[name]}
+  </svg>
+);
+
 const links = [
-  { to: '/', label: 'Inicio', end: true },
-  { to: '/Props', label: 'Props' },
-  { to: '/Login', label: 'Iniciar sesión' },
-  {to: '/randm', label: 'Rickandmorty'}
+  { to: '/', label: 'Inicio', icon: 'home', end: true },
+  { to: '/Props', label: 'Props', icon: 'layers' },
+  { to: '/Login', label: 'Iniciar sesión', icon: 'user' },
+  { to: '/randm', label: 'Rick and Morty', icon: 'tv' },
 ];
 
 const categories = ['Limpiadores', 'Sérums', 'Hidratantes', 'Protección solar'];
+
+const linkClass = 'nav-link d-flex align-items-center';
 
 export const Header = () => {
   return (
@@ -62,9 +117,10 @@ export const Header = () => {
 
             <div className="drawer-body mb-2 md:mb-0">
               <ul className="nav navbar-nav me-auto">
-                {links.slice(0, 1).map(({ to, label, end }) => (
+                {links.slice(0, 1).map(({ to, label, icon, end }) => (
                   <li className="nav-item" key={to}>
-                    <NavLink className="nav-link" to={to} end={end}>
+                    <NavLink className={linkClass} to={to} end={end}>
+                      <Icon name={icon} />
                       {label}
                     </NavLink>
                   </li>
@@ -72,11 +128,12 @@ export const Header = () => {
 
                 <li className="nav-item">
                   <button
-                    className="nav-link"
+                    className={linkClass}
                     type="button"
                     data-bs-toggle="menu"
                     aria-expanded="false"
                   >
+                    <Icon name="bag" />
                     Productos
                   </button>
                   <div className="menu">
@@ -90,26 +147,15 @@ export const Header = () => {
                   </div>
                 </li>
 
-                {links.slice(1).map(({ to, label }) => (
+                {links.slice(1).map(({ to, label, icon }) => (
                   <li className="nav-item" key={to}>
-                    <NavLink className="nav-link" to={to}>
+                    <NavLink className={linkClass} to={to}>
+                      <Icon name={icon} />
                       {label}
                     </NavLink>
                   </li>
                 ))}
               </ul>
-
-              <form className="hstack gap-2" role="search" onSubmit={(e) => e.preventDefault()}>
-                <input
-                  className="form-control"
-                  type="search"
-                  placeholder="Buscar"
-                  aria-label="Buscar"
-                />
-                <button className="btn-solid theme-secondary" type="submit">
-                  Buscar
-                </button>
-              </form>
             </div>
           </dialog>
         </div>

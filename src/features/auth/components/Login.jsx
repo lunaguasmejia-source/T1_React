@@ -103,13 +103,23 @@ export const Login = ({ onSubmit }) => {
                 <hr className="flex-grow-1 m-0" style={{ color: colors.sand }} />
               </div>
 
-              <NavLink
-                to="/recuperar"
-                className="btn w-100 rounded-pill"
-                style={{ color: colors.terracotta, borderColor: colors.terracotta }}
-              >
-                Recuperar cuenta
-              </NavLink>
+              <div className="d-grid gap-2">
+                <NavLink
+                  to="/recuperar"
+                  className="btn rounded-pill"
+                  style={{ color: colors.terracotta, borderColor: colors.terracotta }}
+                >
+                  Recuperar cuenta
+                </NavLink>
+
+                <NavLink
+                  to="/crear-cuenta"
+                  className="btn rounded-pill"
+                  style={{ backgroundColor: colors.sand, borderColor: colors.sand, color: colors.ink }}
+                >
+                  Crear cuenta
+                </NavLink>
+              </div>
             </form>
           </div>
         </div>

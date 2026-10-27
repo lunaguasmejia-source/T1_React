@@ -22,6 +22,14 @@ const products = [
   { id: 6, name: 'Mascarilla de arcilla', note: 'Purifica + equilibra', price: '$36.000' },
   { id: 7, name: 'Aceite facial nutritivo', note: 'Nutre + da luminosidad', price: '$58.000' },
   { id: 8, name: 'Crema de contorno de ojos', note: 'Ilumina + reduce ojeras', price: '$38.000' },
+  { id: 9, name: 'Tónico equilibrante', note: 'Refina poros + equilibra', price: '$34.000' },
+  { id: 10, name: 'Sérum de vitamina C', note: 'Luminosidad + antioxidante', price: '$68.000', tag: 'Nuevo' },
+  { id: 11, name: 'Sérum de ácido hialurónico', note: 'Hidratación profunda', price: '$54.000' },
+  { id: 12, name: 'Gel limpiador espumoso', note: 'Limpia sin resecar', price: '$30.000' },
+  { id: 13, name: 'Crema de noche reparadora', note: 'Repara + nutre mientras duermes', price: '$64.000', tag: 'Más vendido' },
+  { id: 14, name: 'Exfoliante suave', note: 'Renueva + alisa la textura', price: '$42.000' },
+  { id: 15, name: 'Protector solar SPF 50', note: 'Alta protección + acabado ligero', price: '$39.000' },
+  { id: 16, name: 'Bálsamo labial reparador', note: 'Suaviza + protege', price: '$18.000' },
 ]
 
 const services = [
@@ -93,11 +101,15 @@ export const Main = () => {
         </div>
 
         <div className="row g-4">
-          {products.map(({ id, name, note, price, tag }) => (
+          {products.map(({ id, name, note, price, tag, image }) => (
             <div key={id} className="col-6 col-md-4 col-lg-3">
               <article className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
                 <div className="ratio ratio-4x3 position-relative" style={{ backgroundColor: colors.sand }}>
-                  <div />
+                  {image ? (
+                    <img src={image} alt={name} className="object-fit-cover" />
+                  ) : (
+                    <div />
+                  )}
                   {tag && (
                     <span
                       className="badge position-absolute top-0 start-0 m-2 rounded-pill text-white"
