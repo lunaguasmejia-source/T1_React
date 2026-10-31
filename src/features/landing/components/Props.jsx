@@ -27,7 +27,7 @@ function Avatar({ person, size = 100 }) {
 
 export default function Profile() {
   return (
-    <div className="container py-5">
+    <main className="container py-5">
       <div className="d-flex flex-wrap align-items-center justify-content-center gap-4">
         {people.map((person) => (
           <figure key={person.id} className="text-center m-0">
@@ -36,6 +36,6 @@ export default function Profile() {
           </figure>
         ))}
       </div>
-    </div>
+    </main>
   )
 }

@@ -6,7 +6,7 @@ const colors = {
   sand: '#ece3d6',
   terracotta: '#c98f7d',
   ink: '#2b2622',
-  muted: '#7a6f66',
+  muted: '#5f554d',
 };
 
 const serif = { fontFamily: "Georgia, 'Times New Roman', serif", color: colors.ink };
@@ -50,7 +50,7 @@ export const CrearCuenta = ({ onSubmit }) => {
   };
 
   return (
-    <div style={{ backgroundColor: colors.sand }}>
+    <main style={{ backgroundColor: colors.sand }}>
       <div
         className="container d-flex align-items-center justify-content-center py-5"
         style={{ minHeight: '70vh' }}
@@ -152,7 +152,7 @@ export const CrearCuenta = ({ onSubmit }) => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

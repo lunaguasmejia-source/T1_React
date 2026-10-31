@@ -6,7 +6,7 @@ const colors = {
   sand: '#ece3d6',
   terracotta: '#c98f7d',
   ink: '#2b2622',
-  muted: '#7a6f66',
+  muted: '#5f554d',
 };
 
 const serif = { fontFamily: "Georgia, 'Times New Roman', serif", color: colors.ink };
@@ -20,7 +20,7 @@ export const Login = ({ onSubmit }) => {
   };
 
   return (
-    <div style={{ backgroundColor: colors.sand }}>
+    <main style={{ backgroundColor: colors.sand }}>
       <div
         className="container d-flex align-items-center justify-content-center py-5"
         style={{ minHeight: '70vh' }}
@@ -107,7 +107,7 @@ export const Login = ({ onSubmit }) => {
                 <NavLink
                   to="/recuperar"
                   className="btn rounded-pill"
-                  style={{ color: colors.terracotta, borderColor: colors.terracotta }}
+                  style={{ color: colors.muted, borderColor: colors.terracotta }}
                 >
                   Recuperar cuenta
                 </NavLink>
@@ -124,7 +124,7 @@ export const Login = ({ onSubmit }) => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

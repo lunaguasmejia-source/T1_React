@@ -8,7 +8,7 @@ const colors = {
   sand: '#ece3d6',
   terracotta: '#c98f7d',
   ink: '#2b2622',
-  muted: '#7a6f66',
+  muted: '#5f554d',
 }
 
 const serif = { fontFamily: "Georgia, 'Times New Roman', serif", color: colors.ink }
@@ -83,7 +83,7 @@ export const Rickandmorty = () => {
   }
 
   return (
-    <div style={{ backgroundColor: colors.cream }}>
+    <main style={{ backgroundColor: colors.cream }}>
       <div className="container py-5">
         <h1 className="text-center mb-1" style={serif}>Rick and Morty</h1>
         <p className="text-center mb-4" style={{ color: colors.muted }}>
@@ -186,7 +186,7 @@ export const Rickandmorty = () => {
           </nav>
         )}
       </div>
-    </div>
+    </main>
   )
 }
 

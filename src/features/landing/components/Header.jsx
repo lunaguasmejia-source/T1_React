@@ -77,9 +77,9 @@ const linkClass = 'nav-link d-flex align-items-center';
 
 export const Header = () => {
   return (
-    <header>
+    <header className="sticky-top">
       <nav
-        className="navbar md:navbar-expand xl:sticky-top"
+        className="navbar md:navbar-expand"
         style={{ backgroundColor: colors.cream, borderBottom: `1px solid ${colors.sand}` }}
       >
         <div className="container-fluid">
