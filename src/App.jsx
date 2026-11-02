@@ -11,7 +11,7 @@ import { CrearCuenta } from './features/auth/components/CrearCuenta';
 function App(){
     return (
     <>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Header></Header>
 
         <Routes>

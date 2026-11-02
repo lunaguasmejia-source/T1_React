@@ -17,9 +17,9 @@ const IMAGE_HEIGHT = 180
 const categories = ['Todos']
 
 const products = [
-  { id: 1, name: 'Limpiador hidratante', note: 'Limpieza suave a diario', price: '$28.000', tag: 'Más vendido', image: '/public/Skincare1.png' },
-  { id: 2, name: 'Sérum radiance', note: 'Ilumina + renueva', price: '$62.000', image: '/public/Skincare2.png' },
-  { id: 3, name: 'Crema aterciopelada', note: 'Hidrata + suaviza', price: '$48.000', image: '/public/Skincare4.png' },
+  { id: 1, name: 'Limpiador hidratante', note: 'Limpieza suave a diario', price: '$28.000', tag: 'Más vendido', image: '/Skincare1.png' },
+  { id: 2, name: 'Sérum radiance', note: 'Ilumina + renueva', price: '$62.000', image: '/Skincare2.png' },
+  { id: 3, name: 'Crema aterciopelada', note: 'Hidrata + suaviza', price: '$48.000', image: '/Skincare4.png' },
   { id: 4, name: 'Protector solar SPF 30', note: 'Protección de amplio espectro', price: '$32.000', tag: 'Nuevo', image: 'Skincare3.png' },
   { id: 5, name: 'Bruma hidratante', note: 'Calma + refresca', price: '$28.000', image: 'Skincare5.png' },
   { id: 6, name: 'Mascarilla de arcilla', note: 'Purifica + equilibra', price: '$36.000', image: 'Skincare6.png' },
@@ -110,7 +110,7 @@ export const Main = () => {
                 <div className="position-relative" style={{ height: IMAGE_HEIGHT, backgroundColor: colors.sand }}>
                   {image ? (
                     <img
-                      src={image}
+                      src={`${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`}
                       alt={name}
                       className="w-100 h-100 object-fit-cover"
                       onError={(e) => { e.currentTarget.style.display = 'none' }}

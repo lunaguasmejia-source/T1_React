@@ -4,6 +4,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Debe coincidir exactamente con el nombre del repositorio en GitHub
+  base: '/T1_React/',
   plugins: [react(), VitePWA({
      registerType: 'autoUpdate',
       workbox: {
@@ -14,8 +16,8 @@ export default defineConfig({
         name: 'Mi primera PWA',
         short_name: 'MyAppPWA',
         description: 'La mas fantastica app PWA del mundo',
-        scope: '/',
-        start_url: '/',
+        scope: '/T1_React/',
+        start_url: '/T1_React/',
         display: 'standalone',
         theme_color: '#ffffff',
 
@@ -36,8 +38,8 @@ export default defineConfig({
         icons: [
           {
             src: 'favicon.svg',
-            sizes: '192x192',
-            type: 'image/png'
+            sizes: 'any',
+            type: 'image/svg+xml'
           },
           {
             src: 'pwa-512x512.png',
